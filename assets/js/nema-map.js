@@ -506,6 +506,51 @@
     });
   }
 
+  /* Co-located offices: offices in the same city sit a few pixels apart at
+   * national zoom, so the lower marker cannot be seen or clicked. When a pin
+   * overlaps others, its popup gains chips that open the buried offices. */
+  function neighborsAt(office) {
+    var here = lmap.latLngToContainerPoint([office.lat, office.lng]);
+    return lMarkers.filter(function (entry) {
+      if (entry.office.id === office.id || !entry.visible) return false;
+      var there = lmap.latLngToContainerPoint([entry.office.lat, entry.office.lng]);
+      var dx = there.x - here.x;
+      var dy = there.y - here.y;
+      return Math.sqrt(dx * dx + dy * dy) < 16;
+    });
+  }
+
+  function alsoBlock(entries) {
+    return (
+      '<div class="nema-info__also"><p>Overlapping on the map:</p><ul>' +
+      entries.map(function (entry) {
+        return '<li><button type="button" class="nema-info__also-btn" data-also="' + entry.office.id + '">' +
+          escapeHtml(entry.office.name) + "</button></li>";
+      }).join("") +
+      "</ul></div>"
+    );
+  }
+
+  function openWithNeighbors(office, marker) {
+    marker.openPopup();
+    var near = neighborsAt(office);
+    var popup = marker.getPopup();
+    if (!near.length || !popup) return;
+    popup.setContent(infoContent(office) + alsoBlock(near));
+    var el = popup.getElement();
+    if (el) {
+      el.querySelectorAll("[data-also]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var id = button.getAttribute("data-also");
+          var target = lMarkers.filter(function (entry) {
+            return entry.office.id === id;
+          })[0];
+          if (target) openWithNeighbors(target.office, target.marker);
+        });
+      });
+    }
+  }
+
   function initLeaflet() {
     if (mapApi) return true;
     if (!window.L) return false;
@@ -538,11 +583,17 @@
         var marker = L.marker([office.lat, office.lng], {
           icon: leafletPin(office),
           title: office.name,
+          /* Co-located cities (Abuja, Kaduna, Jos, Enugu, Port Harcourt,
+           * Maiduguri) have a zonal/HQ office and an operations office a few
+           * pixels apart at national zoom. Keep the primary pin on top so it
+           * is never buried; the popup chips below surface the office hidden
+           * underneath. */
+          zIndexOffset: office.type === "headquarters" ? 1200 : office.type === "zonal" ? 600 : 0,
           riseOnHover: true,
           keyboard: true
         }).addTo(lmap);
         marker.bindPopup(infoContent(office), { maxWidth: 290 });
-        marker.on("click", function () { marker.openPopup(); });
+        marker.on("click", function () { openWithNeighbors(office, marker); });
         return { office: office, marker: marker, visible: true };
       });
 

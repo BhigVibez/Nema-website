@@ -1,10 +1,10 @@
-/* NEMA × BRAVIQ — shared navigation behaviour for all interior pages.
+/* NEMA × BRAVIQ shared navigation behaviour for all interior pages.
    More dropdown, mobile burger/drawer, Escape handling, the
    "glass condenses on scroll" state and the BRAVIQ reveal-on-scroll
    engine. No dependencies.
 
    Reveal safety: elements are only hidden while <html class="brv"> is
-   present, and that class is added by this script — without JS every
+   present, and that class is added by this script without JS every
    page renders fully visible. prefers-reduced-motion disables it. */
 (function () {
   "use strict";
@@ -64,7 +64,7 @@
   }
 
   /* --------------------------------------------------------------------
-     BRAVIQ reveal-on-scroll — the homepage's .rv language, applied to
+     BRAVIQ reveal-on-scroll the homepage's .rv language, applied to
      the interior components. JS tags the targets (.brv-rv) so the CSS
      never hides content it did not observe. Stagger is per parent. */
   var REVEAL_SEL = [

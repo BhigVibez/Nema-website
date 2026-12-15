@@ -1,4 +1,4 @@
-/* NEMA site expansion — small progressive enhancements (no dependencies). */
+/* NEMA site expansion small progressive enhancements (no dependencies). */
 (function () {
   "use strict";
 

@@ -34,7 +34,7 @@
   font-display: swap; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2");
 }
 /* ==========================================================================
-   NEMA · CINEMA THEME — BRAVIQ-inspired editorial skin, white edition.
+   NEMA · CINEMA THEME BRAVIQ-inspired editorial skin, white edition.
    Layered on top of refresh.css + expansion.css. Activated by <body class="cinema">.
    Palette: white base · NEMA green brand · alert red for live/emergency.
    The heroes (.hero / .page-hero / .page-head) keep the dark ops-monitor
@@ -82,7 +82,7 @@ html:has(body.cinema) { color-scheme: light; }
 /* Anchor jumps clear the sticky header */
 html:has(body.cinema) { scroll-padding-top: 96px; }
 
-/* Kill the light/dark toggle — cinema is the only look now */
+/* Kill the light/dark toggle cinema is the only look now */
 body.cinema [data-theme-toggle] { display: none !important; }
 
 /* --------------------------------------------------------------------------
@@ -101,7 +101,7 @@ body.cinema .section-title {
   letter-spacing: -0.02em;
 }
 
-/* Mono HUD eyebrow labels: "01 — ALERT CENTRE" */
+/* Mono HUD eyebrow labels: "01 ALERT CENTRE" */
 body.cinema .eyebrow,
 body.cinema .impact__eyebrow {
   font-family: var(--cin-font-mono);
@@ -387,7 +387,7 @@ body.cinema .header-cta {
 }
 
 /* --------------------------------------------------------------------------
-   5. Hero — ops monitor / situation room
+   5. Hero ops monitor / situation room
    The heroes keep the original dark cinematic palette.
    -------------------------------------------------------------------------- */
 body.cinema .hero,
@@ -510,7 +510,7 @@ body.cinema .hero__trust li .icon { color: var(--cin-green); }
 
 .cin-hud__tc { color: var(--cin-text); }
 
-/* Corner brackets — viewfinder */
+/* Corner brackets viewfinder */
 .cin-hud__corner {
   position: absolute;
   width: 26px;
@@ -602,7 +602,7 @@ body.cinema .alert-spotlight__meta dd {
 
 body.cinema .hero-sim-note a { color: var(--cin-faint); }
 
-/* Chapter rail — fixed left index, BRAVIQ-style */
+/* Chapter rail fixed left index, BRAVIQ-style */
 .cin-rail {
   position: fixed;
   left: 14px;
@@ -664,7 +664,7 @@ body.cinema .hero-sim-note a { color: var(--cin-faint); }
 }
 
 /* --------------------------------------------------------------------------
-   6. Sections — numbered chapters
+   6. Sections numbered chapters
    -------------------------------------------------------------------------- */
 body.cinema .section,
 body.cinema .impact {
@@ -869,7 +869,7 @@ body.cinema .resource__meta {
 body.cinema .resource .icon:last-child { color: var(--cin-green); }
 
 /* --------------------------------------------------------------------------
-   8. Impact band — big dashboard numerals
+   8. Impact band big dashboard numerals
    -------------------------------------------------------------------------- */
 body.cinema .impact {
   border-top: 1px solid var(--cin-border);
@@ -908,7 +908,7 @@ body.cinema .stat__label {
 }
 
 /* --------------------------------------------------------------------------
-   9. Forms — alert signup
+   9. Forms alert signup
    -------------------------------------------------------------------------- */
 body.cinema .callout {
   background:
@@ -1126,7 +1126,7 @@ body.cinema hr { border-color: var(--cin-border); }
 
 body.cinema img { color-scheme: light; }
 
-/* Reveal animation compatibility — never leave content invisible */
+/* Reveal animation compatibility never leave content invisible */
 body.cinema .reveal { opacity: 1 !important; transform: none !important; }
 
 /* Skip link stays accessible */

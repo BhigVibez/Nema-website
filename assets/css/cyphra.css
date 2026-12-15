@@ -1,12 +1,12 @@
 /* ==========================================================================
-   NEMA · CYPHRA REFRESH — light edition
+   NEMA · CYPHRA REFRESH light edition
    Layered on top of braviq.css + paper.css (index) and refresh.css +
    cinema.css (locations). Activated by <body class="cyphra">. Loads last.
 
    What it does:
    · Component language of this layer sits on the site-wide professional
-     type system — Montserrat (display + body, variable wght 100-900) +
-     IBM Plex Mono (HUD/labels) — owned and loaded by fonts.css.
+     type system Montserrat (display + body, variable wght 100-900) +
+     IBM Plex Mono (HUD/labels) owned and loaded by fonts.css.
    · Applies Cyphra's component language to the EXISTING white theme:
      pill buttons, rounded glass-like cards with green hover glow,
      mono section tags, stat-orb numerals.
@@ -16,7 +16,7 @@
    Palette is inherited from braviq.css / refresh.css / cinema.css.
    ========================================================================== */
 
-/* ---- 0/1. Type tokens — Montserrat + IBM Plex Mono -----------------------
+/* ---- 0/1. Type tokens Montserrat + IBM Plex Mono -----------------------
    Font files (@font-face) live in fonts.css, the site-wide type authority
    loaded after this file. Values here mirror fonts.css so this layer stays
    correct even if load order changes. */
@@ -30,7 +30,7 @@ body.cyphra {
   font-family: var(--font);
 }
 
-/* ---- 2. Display typography — Montserrat -------------------------------- */
+/* ---- 2. Display typography Montserrat -------------------------------- */
 body.cyphra h1, body.cyphra h2, body.cyphra h3,
 body.cyphra .h2, body.cyphra .statement, body.cyphra .cta__big,
 body.cyphra .metric__n, body.cyphra .news__title, body.cyphra .brand__name,
@@ -62,7 +62,7 @@ body.cyphra .brand__name {
   letter-spacing: 0.04em;
 }
 
-/* ---- 3. Section tags — Cyphra "section-tag" language --------------------
+/* ---- 3. Section tags Cyphra "section-tag" language --------------------
    Mono micro-label, dash-free. Two-tone system from the NEMA logo
    palette: azure #008ee2 for primary section tags (kicker), logo
    green #009030 for secondary micro-labels (eyebrow2). */
@@ -79,7 +79,7 @@ body.cyphra .eyebrow2 {
   gap: 0.65rem;
 }
 body.cyphra .eyebrow2 {
-  color: #009030; /* NEMA logo green — secondary accent */
+  color: #009030; /* NEMA logo green secondary accent */
 }
 /* eyebrow2 has no hairline underline and no bar */
 body.cyphra .eyebrow2 {
@@ -88,7 +88,7 @@ body.cyphra .eyebrow2 {
   margin-bottom: 0.55rem;
 }
 
-/* ---- 4. Buttons — Cyphra grow-pill REACTIONS ------------------------------
+/* ---- 4. Buttons Cyphra grow-pill REACTIONS ------------------------------
    Decoded from Cyphra's production CSS, accent mapped purple -> NEMA green:
    · transition: padding .45s cubic-bezier(.22,1,.36,1) + glow .3s
    · filled hover: glow 0 0 30px accent/35 and the pill GROWS wider
@@ -166,7 +166,7 @@ body.cyphra .ghost--red:hover {
   color: var(--red);
 }
 
-/* locations button family — same reactions, theme colours untouched */
+/* locations button family same reactions, theme colours untouched */
 body.cyphra .btn,
 body.cyphra .btn--primary,
 body.cyphra .btn--secondary,
@@ -202,7 +202,7 @@ body.cyphra .btn--danger:hover {
 }
 body.cyphra .btn--light:hover { box-shadow: 0 0 24px rgba(255, 255, 255, 0.22); }
 
-/* ---- 5. Cards — decoded Cyphra .card-glow REACTION ------------------------
+/* ---- 5. Cards decoded Cyphra .card-glow REACTION ------------------------
    Cyphra: transition all .4s cubic-bezier(.4,0,.2,1); hover lifts the card
    2px, tints the border accent and adds a twin glow. Accent -> NEMA green,
    shadow deep-tint re-tuned for the white base. One language, both pages. */
@@ -247,7 +247,7 @@ body.cyphra .about__dg,
 body.cyphra .zone {
   border-radius: 12px;
 }
-/* awareness cards lose the printed left rule — the rounded glass look
+/* awareness cards lose the printed left rule the rounded glass look
    carries them instead */
 body.cyphra .aw {
   border-left: 1px solid var(--border);
@@ -259,7 +259,7 @@ body.cyphra .op {
   overflow: hidden;
 }
 
-/* ---- 5b. Ops stacks — portrait photo tiles with hover details popup -------
+/* ---- 5b. Ops stacks portrait photo tiles with hover details popup -------
    Six pure-photo stacks (uniform 4:5 crop, so every tile lines up) and the
    story details pop up as a little glass card over the image on hover or
    keyboard focus. The archive tile keeps its printed body and closes the
@@ -289,7 +289,7 @@ body.cyphra .op:not(.op--archive) .op__body p {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* "Read story ->" affordance — mono, logo azure; arrow nudges on card hover */
+/* "Read story ->" affordance mono, logo azure; arrow nudges on card hover */
 body.cyphra .op__more {
   font-family: var(--mono);
   font-size: 0.66rem;
@@ -359,7 +359,7 @@ body.cyphra .foot, body.cyphra .site-footer, body.cyphra .footer-col {
   font-family: var(--font);
 }
 
-/* ---- 8. Locations page — refresh.css vocabulary --------------------------
+/* ---- 8. Locations page refresh.css vocabulary --------------------------
    Same language: Clash numerals, rounded cards, pill chips. */
 body.cyphra .callout {
   border-radius: 16px;
@@ -414,13 +414,12 @@ body.cyphra .hero__studio {
   }
 }
 
-/* ---- 11. Scroll reveal — Cyphra whileInView recipe ------------------------
+/* ---- 11. Scroll reveal Cyphra whileInView recipe ------------------------
    Decoded from Cyphra's JS: elements enter at opacity 0 / y 18-30 and ease
-   to rest on cubic-bezier(.16,1,.3,1) — headers .7s (y30), interior cards
+   to rest on cubic-bezier(.16,1,.3,1) headers .7s (y30), interior cards
    .45s (y18), section heads .6s (y24); stagger .06s per sibling; revealed
    ONCE, then hover reactions run with zero delay (JS clears it).
-   Retunes the site's existing .rv (index) and .brv-rv (interior) hooks —
-   no HTML or JS wiring changes. */
+   Retunes the site's existing .rv (index) and .brv-rv (interior) hooks no HTML or JS wiring changes. */
 body.cyphra .rv,
 html.brv body.cyphra .brv-rv {
   opacity: 0;
@@ -429,7 +428,7 @@ html.brv body.cyphra .brv-rv {
               transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
-/* section intros arrive bigger and slower — Cyphra's y:30 / .7s header move */
+/* section intros arrive bigger and slower Cyphra's y:30 / .7s header move */
 body.cyphra h2.rv,
 body.cyphra .h2.rv,
 body.cyphra .lede.rv {
@@ -443,7 +442,7 @@ html.brv body.cyphra .page-hero .container > .brv-rv {
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* stagger — Cyphra's delay: 0.06 * index, capped at six steps */
+/* stagger Cyphra's delay: 0.06 * index, capped at six steps */
 body.cyphra .rv:nth-child(2) { transition-delay: 0.06s; }
 body.cyphra .rv:nth-child(3) { transition-delay: 0.12s; }
 body.cyphra .rv:nth-child(4) { transition-delay: 0.18s; }
@@ -453,7 +452,7 @@ body.cyphra .rv.in,
 html.brv body.cyphra .brv-rv.brv-in {
   opacity: 1;
   /* --lift lets the card hover (section 5) win even though this rule is
-     last in the cascade — at rest it is 0, on hover -2px */
+     last in the cascade at rest it is 0, on hover -2px */
   transform: translateY(var(--lift, 0px));
 }
 

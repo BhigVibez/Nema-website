@@ -1,13 +1,13 @@
 /* ==========================================================================
-   NEMA — SITE-WIDE TYPE AUTHORITY · Montserrat + IBM Plex Mono
+   NEMA SITE-WIDE TYPE AUTHORITY · Montserrat + IBM Plex Mono
    Professional, mature type system applied to the whole site.
 
    This file must be the LAST stylesheet on every page. It overrides every
    earlier font token (braviq.css, refresh.css, cinema.css, paper.css,
    cyphra.css) at equal specificity through cascade order:
 
-     · Montserrat (variable, wght 100-900) — display + headings + body
-     · IBM Plex Mono — HUD micro-labels, timestamps, data chips
+     · Montserrat (variable, wght 100-900) display + headings + body
+     · IBM Plex Mono HUD micro-labels, timestamps, data chips
 
    Legacy families (Inter / Space Grotesk) remain as fallbacks only.
    ========================================================================== */
@@ -40,7 +40,7 @@
   src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2");
 }
 
-/* ---- 1. Token overrides — every naming system used on the site -----------
+/* ---- 1. Token overrides every naming system used on the site -----------
    :root  → wins over braviq.css / refresh.css / paper.css :root tokens
             (same specificity, later in cascade).
    body   → plain safety net for pages without token usage.
@@ -71,7 +71,7 @@ body.cyphra {
   --cin-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
 }
 
-/* ---- 3. Base font-family — every page gets Montserrat --------------------
+/* ---- 3. Base font-family every page gets Montserrat --------------------
    cinema.css hardcodes Inter on body.cinema; equal specificity + later
    order wins here. cyphra.css line "font-family: var(--font)" already
    resolves to Montserrat via the token override above.

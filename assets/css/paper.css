@@ -44,7 +44,7 @@ h1, h2, h3, .h2, .statement, .cta__big, .metric__n, .news__title,
 }
 
 /* ==========================================================================
-   Paper prototype sections — About 3D / Stats / Awareness / Presence /
+   Paper prototype sections About 3D / Stats / Awareness / Presence /
    Articles / Reports / hero news stack
    ========================================================================== */
 
@@ -114,7 +114,7 @@ html, body { overflow-x: clip; }
 .inline-a { color: var(--green); border-bottom: 1px solid rgba(0, 142, 226, 0.4); }
 .inline-a:hover { color: var(--green-deep); }
 
-/* --- 01 · About — 3D rotation cards + side history --- */
+/* --- 01 · About 3D rotation cards + side history --- */
 .about__grid {
   display: grid; grid-template-columns: 1.1fr 1fr;
   gap: clamp(1.6rem, 4vw, 3.4rem);
@@ -186,7 +186,7 @@ html, body { overflow-x: clip; }
   .a3d { transform: rotateY(10deg) rotateX(3deg) scale(0.98); }
 }
 
-/* --- 03 · Awareness — scrolling cards --- */
+/* --- 03 · Awareness scrolling cards --- */
 .awareness .wrap { padding-bottom: 0; }
 .aware__rail { overflow: hidden; padding-block: 0.6rem; }
 .aware__track {
@@ -242,7 +242,7 @@ html, body { overflow-x: clip; }
   .presence { grid-template-columns: 1fr; padding: 1.4rem; }
 }
 
-/* --- 03b-2 · Local presence — map of Nigeria --- */
+/* --- 03b-2 · Local presence map of Nigeria --- */
 .presence__map { position: relative; }
 .nmap { display: block; width: 100%; height: auto; }
 .nmap .nland {
@@ -305,26 +305,67 @@ html, body { overflow-x: clip; }
 }
 .nlegend__item--hq i { background: var(--red); }
 
-/* hover chip on pins (positioned by JS) */
-.map-tip {
-  position: absolute; z-index: 6; left: 0; top: 0;
-  background: #0f1315; color: #fff;
-  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em;
-  text-transform: uppercase; white-space: nowrap;
-  padding: 0.4rem 0.65rem; border-radius: 2px;
+/* city labels beside the pins */
+.nmap .npin__city {
+  font-family: var(--mono); font-size: 19px; letter-spacing: 0.14em;
+  fill: var(--muted);
+  paint-order: stroke fill; stroke: var(--surface); stroke-width: 7px;
+  stroke-linejoin: round;
   pointer-events: none;
-  opacity: 0; transform: translate(-50%, calc(-100% - 10px)) scale(0.95);
-  transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
 }
-.map-tip::after {
-  content: ""; position: absolute; left: 50%; bottom: -5px;
-  width: 10px; height: 10px; background: #0f1315;
+.npin:hover .npin__city,
+.npin:focus-visible .npin__city,
+.npin.is-hot .npin__city { fill: var(--green); }
+.npin--hq:hover .npin__city,
+.npin--hq:focus-visible .npin__city,
+.npin--hq.is-hot .npin__city { fill: var(--red); }
+
+/* hover detail card on pins (positioned by JS) */
+.map-card {
+  position: absolute; z-index: 6; left: 0; top: 0; width: 248px;
+  background: var(--surface);
+  border: 1px solid var(--border-2); border-radius: 10px;
+  padding: 0.8rem 0.95rem 0.75rem;
+  box-shadow: 0 22px 44px -26px rgba(15, 21, 24, 0.38);
+  pointer-events: none;
+  opacity: 0; transform: translate(-50%, calc(-100% - 12px)) scale(0.97);
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.map-card::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px;
+  width: 11px; height: 11px; background: var(--surface);
+  border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2);
   transform: translateX(-50%) rotate(45deg);
 }
-.map-tip.is-on { opacity: 1; transform: translate(-50%, calc(-100% - 10px)) scale(1); }
+.map-card.is-on { opacity: 1; transform: translate(-50%, calc(-100% - 12px)) scale(1); }
+.map-card.is-below { transform: translate(-50%, 12px) scale(0.97); }
+.map-card.is-below.is-on { transform: translate(-50%, 12px) scale(1); }
+.map-card.is-below::after {
+  bottom: auto; top: -6px;
+  border-right: none; border-bottom: none;
+  border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2);
+}
+.map-card__type {
+  margin: 0 0 0.3rem; font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--green);
+}
+.map-card__title { margin: 0 0 0.45rem; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+.map-card__lead, .map-card__addr { margin: 0 0 0.2rem; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
+.map-card__phone { margin: 0.25rem 0 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--text); }
+.map-card__cta {
+  display: block; margin-top: 0.55rem; padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--green);
+}
+.nlegend__item.is-hot { color: var(--text); }
+@media (prefers-reduced-motion: reduce) {
+  .map-card { transition: none; }
+}
 
 @media (max-width: 640px) {
   .nlegend { font-size: 0.56rem; gap: 0.3rem 0.7rem; }
+  .nmap .npin__city { display: none; }
 }
 
 /* --- 05 · Reports --- */

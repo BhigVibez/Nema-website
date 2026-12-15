@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NEMA × BRAVIQ — glossy chrome (header + component polish) for all pages.
+   NEMA × BRAVIQ glossy chrome (header + component polish) for all pages.
    Self-contained: defines its own tokens, loads AFTER cinema.css.
    Extracted from the homepage braviq.css nav + gloss treatment for the
    interior (body.cinema) pages.
@@ -34,7 +34,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
 .skip:focus { left: 0; }
 
 /* --------------------------------------------------------------------------
-   Floating pill navigation — the braviq.ch header, recreated for NEMA.
+   Floating pill navigation the braviq.ch header, recreated for NEMA.
    A light translucent capsule floats over the page: brand left,
    links centre, social discs and the red Call 112 capsule right.
    -------------------------------------------------------------------------- */
@@ -86,7 +86,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
     0 2px 8px rgba(15, 21, 24, 0.08);
   transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
-/* scrolled — the glass condenses */
+/* scrolled the glass condenses */
 .nav.is-scrolled > .wrap {
   background:
     linear-gradient(180deg,
@@ -102,7 +102,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
 }
 .nav :focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
 
-/* brand — the NEMA NIGERIA lockup, braviq "BRAVIQ STUDIO" style */
+/* brand the NEMA NIGERIA lockup, braviq "BRAVIQ STUDIO" style */
 .nav .brand { position: relative; display: flex; align-items: center; gap: 0.65rem; }
 .nav .brand img {
   width: clamp(36px, 3vw, 42px); height: clamp(36px, 3vw, 42px);
@@ -120,7 +120,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
   text-transform: uppercase; color: #26292d; margin-left: 0.55rem;
 }
 
-/* links — flat text, centred between brand and right cluster */
+/* links flat text, centred between brand and right cluster */
 .nav__links {
   display: flex; align-items: center;
   gap: clamp(0.85rem, 1.6vw, 1.7rem);
@@ -134,7 +134,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
 .nav__links > a:hover { color: #0d0f11; }
 .nav__links > a[aria-current="page"] { color: #0b0c0e; font-weight: 600; }
 
-/* More dropdown — light glass panel */
+/* More dropdown light glass panel */
 .nav__more { position: relative; display: inline-flex; }
 .nav__morebtn {
   display: inline-flex; align-items: center; gap: 0.35rem;
@@ -187,7 +187,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
 }
 .nav__menu a[aria-current="page"] span { color: var(--blue-ink); font-weight: 600; }
 
-/* right cluster — social discs + the blue capsule */
+/* right cluster social discs + the blue capsule */
 .nav__end {
   display: flex; align-items: center;
   gap: clamp(0.6rem, 1vw, 1rem);
@@ -210,7 +210,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
 .nav__socials a:first-child svg,
 .nav__drawersocials a:first-child svg { width: 49%; height: 49%; }
 
-/* Call 112 — red gradient capsule with the up-right arrow disc */
+/* Call 112 red gradient capsule with the up-right arrow disc */
 .nav__cta {
   font-family: "Montserrat", "Inter", system-ui, sans-serif; font-weight: 600;
   font-size: 0.95rem; letter-spacing: 0.01em;
@@ -245,7 +245,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
     0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* burger — a white disc like the socials */
+/* burger a white disc like the socials */
 .nav__burger {
   display: none;
   width: 42px; height: 42px; padding: 0;
@@ -263,7 +263,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
 .nav__burger[aria-expanded="true"] .nav__burgerbar:nth-child(2) { opacity: 0; }
 .nav__burger[aria-expanded="true"] .nav__burgerbar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* mobile drawer — a light glass sheet floating below the pill */
+/* mobile drawer a light glass sheet floating below the pill */
 .nav__drawer {
   display: none; max-height: 0; overflow: hidden;
   margin: 8px 6px 0;
@@ -379,7 +379,7 @@ body.cinema .nav .brand__name { color: var(--pill-ink); }
 body.cinema .nav .brand__sub { color: #26292d; }
 
 /* --------------------------------------------------------------------------
-   Interior gloss pass — the same polished-glass language applied to
+   Interior gloss pass the same polished-glass language applied to
    body.cinema components. Additive only: backgrounds, borders, shadows.
    -------------------------------------------------------------------------- */
 /* page title band becomes a dark glass panel with a specular top edge */
@@ -394,7 +394,7 @@ body.cinema .page-hero {
     inset 0 -1px 0 rgba(0, 0, 0, 0.5),
     0 10px 30px rgba(0, 0, 0, 0.35);
 }
-/* primary button — glossy green capsule */
+/* primary button glossy green capsule */
 body.cinema .btn--primary {
   background: linear-gradient(180deg, #00629a 0%, #008ee2 48%, #005c9e 100%);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -410,7 +410,7 @@ body.cinema .btn--primary:hover {
     inset 0 -1px 0 rgba(0, 0, 0, 0.18),
     0 6px 26px rgba(0, 142, 226, 0.45);
 }
-/* danger button — glossy red capsule (Call 112 family) */
+/* danger button glossy red capsule (Call 112 family) */
 body.cinema .btn--danger {
   background: linear-gradient(180deg, #ff7a6e 0%, #ff4438 48%, #d92c22 100%);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -427,7 +427,7 @@ body.cinema .btn--danger:hover {
     inset 0 -1px 0 rgba(0, 0, 0, 0.28),
     0 8px 30px rgba(255, 68, 56, 0.52);
 }
-/* cards — glass lift on hover, faint specular top edge at rest */
+/* cards glass lift on hover, faint specular top edge at rest */
 body.cinema .card {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }

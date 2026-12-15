@@ -1,4 +1,4 @@
-/* NEMA office map — all zonal and operations offices.
+/* NEMA office map all zonal and operations offices.
  *
  * With a Google Maps API key in nema-map-config.js, this uses the Google Maps
  * JavaScript API. Without a key it uses Leaflet with OpenStreetMap streets and
@@ -145,8 +145,8 @@
       id: "ekiti-ops",
       name: "Ekiti Operations Office",
       type: "operations",
-      city: "Ado-Ekiti, Ekiti State",
-      address: "Ado-Ekiti, Ekiti State",
+      city: "Ado Ekiti, Ekiti State",
+      address: "Ado Ekiti, Ekiti State",
       lead: "Head of office: Kofoworola Soleye",
       phone: "0803 300 4504",
       lat: 7.6211,
@@ -184,7 +184,7 @@
       city: "Lagos, Lagos State",
       address: "Lagos, Lagos State",
       lead: "Head of office: Mohammed Olatunde",
-      phone: "—",
+      phone: "",
       lat: 6.4541,
       lng: 3.3947,
       query: "NEMA Lagos Operations Office Lagos Nigeria"
@@ -196,7 +196,7 @@
       city: "Ibadan, Oyo State",
       address: "Federal Secretariat Complex, Ikolaba Area, Ibadan",
       lead: "Head of office: Mr. Yinusa Deji G.",
-      phone: "—",
+      phone: "",
       lat: 7.3776,
       lng: 3.9059,
       query: "NEMA Ibadan Operations Office Ibadan Nigeria"
@@ -208,7 +208,7 @@
       city: "Minna, Niger State",
       address: "Minna, Niger State",
       lead: "Head of office: Hussaini Isah",
-      phone: "—",
+      phone: "",
       lat: 9.6152,
       lng: 6.5478,
       query: "NEMA Minna Operations Office Minna Nigeria"
@@ -220,7 +220,7 @@
       city: "Jos, Plateau State",
       address: "No. 5 Naraguta Avenue, Anglo Jos",
       lead: "Head of office: Bintu Wana",
-      phone: "—",
+      phone: "",
       lat: 9.89,
       lng: 8.87,
       query: "NEMA Jos Operations Office Jos Nigeria"
@@ -232,7 +232,7 @@
       city: "Enugu, Enugu State",
       address: "Enugu, Enugu State",
       lead: "Head of office: Mrs. Priscilla Madukwe (Acting)",
-      phone: "—",
+      phone: "",
       lat: 6.4413,
       lng: 7.4988,
       query: "NEMA Enugu Operations Office Enugu Nigeria"
@@ -244,7 +244,7 @@
       city: "Port Harcourt, Rivers State",
       address: "13 Finima Street, Port Harcourt",
       lead: "Head of office: Dr. Chidi Ogundu",
-      phone: "—",
+      phone: "",
       lat: 4.8242,
       lng: 7.0336,
       query: "NEMA Port Harcourt Operations Office Port Harcourt Nigeria"
@@ -256,7 +256,7 @@
       city: "Kano, Kano State",
       address: "Kano, Kano State",
       lead: "Head of office: Dr. Nura Abdullahi",
-      phone: "—",
+      phone: "",
       lat: 12.0,
       lng: 8.5167,
       query: "NEMA Kano Operations Office Kano Nigeria"
@@ -268,7 +268,7 @@
       city: "Kaduna, Kaduna State",
       address: "Kaduna, Kaduna State",
       lead: "Head of office: Hajiya Halima Suleiman",
-      phone: "—",
+      phone: "",
       lat: 10.5264,
       lng: 7.4388,
       query: "NEMA Kaduna Operations Office Kaduna Nigeria"
@@ -280,7 +280,7 @@
       city: "Maiduguri, Borno State",
       address: "Maiduguri, Borno State",
       lead: "Head of office: Sirajo Abdullahi",
-      phone: "—",
+      phone: "",
       lat: 11.8333,
       lng: 13.15,
       query: "NEMA Maiduguri Operations Office Maiduguri Nigeria"
@@ -292,7 +292,7 @@
       city: "Maitama, Abuja, FCT",
       address: "No. 8, Adetokunbo Ademola Crescent, Maitama, Abuja",
       lead: "Director General: Mrs. Zubaida Umar",
-      phone: "—",
+      phone: "",
       lat: 9.0764,
       lng: 7.4934,
       query: "NEMA Headquarters Maitama Abuja Nigeria"
@@ -344,12 +344,14 @@
   }
 
   function infoContent(office) {
+    var tel = (office.phone || "").trim();
+    var contact = escapeHtml(office.lead) + (tel ? "<br>Tel " + escapeHtml(tel) : "");
     return (
       '<div class="nema-info">' +
       '<p class="nema-info__type">' + escapeHtml(TYPE_LABEL[office.type] || "") + "</p>" +
       '<h3 class="nema-info__title">' + escapeHtml(office.name) + "</h3>" +
       '<p class="nema-info__meta">' + escapeHtml(office.address) + "<br>" + escapeHtml(office.city) + "</p>" +
-      '<p class="nema-info__meta">' + escapeHtml(office.lead) + "<br>" + escapeHtml(office.phone) + "</p>" +
+      '<p class="nema-info__meta">' + contact + "</p>" +
       '<p class="nema-info__links"><a href="' + directionsUrl(office) + '" target="_blank" rel="noopener">Directions</a>' +
       ' <a href="' + mapsSearchUrl(office) + '" target="_blank" rel="noopener">Open in Google Maps</a>' +
       ' <a href="' + streetViewUrl(office) + '" target="_blank" rel="noopener">Street View</a></p>' +
@@ -572,7 +574,7 @@
       });
       satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?cb=" + Date.now(), {
         maxZoom: 19,
-        attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> — Esri, Maxar, Earthstar Geographics'
+        attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> Esri, Maxar, Earthstar Geographics'
       });
       labelsLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}?cb=" + Date.now(), {
         maxZoom: 19,

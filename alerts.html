@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alert Centre — NEMA Nigeria</title>
+  <title>Alert Centre NEMA Nigeria</title>
   <meta name="description" content="Live flood, windstorm, fire and relief alerts from Nigeria's National Emergency Management Agency. Filter by severity, state and hazard type.">
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alert Centre — NEMA Nigeria">
+  <meta property="og:title" content="Alert Centre NEMA Nigeria">
   <meta property="og:description" content="Live disaster alerts, filterable by severity, state and hazard type.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3 6 10v12c0 11 7.6 19.6 18 23 10.4-3.4 18-12 18-23V10L24 3Z' fill='%2300734d'/%3E%3Cpath d='M15 24.5l5.5 5.5L33 19' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
 /* ==========================================================================
-   NEMA — Enhanced UI/UX prototype
+   NEMA Enhanced UI/UX prototype
    A zero-dependency design system for the National Emergency Management Agency
    ========================================================================== */
 
@@ -23,7 +23,7 @@
 :root {
   color-scheme: light;
 
-  /* Brand — Nigerian green */
+  /* Brand Nigerian green */
   --brand-50: #e9eef6;
   --brand-100: #cdd8ec;
   --brand-200: #9ec3d9;
@@ -409,7 +409,7 @@ button {
   flex: none;
   display: inline-block;
   vertical-align: -0.14em;
-  /* Stroke rendering — the sprite root's presentation attributes do not
+  /* Stroke rendering the sprite root's presentation attributes do not
      inherit into <use> shadow trees, so set them explicitly (fixes the
      "filled black blob" icon rendering). */
   fill: none;
@@ -430,7 +430,7 @@ svg:has(> use) {
 
 /* The theme toggle hides the inactive sun/moon via the `hidden` attribute,
    but a display value set above overrides the UA stylesheet's
-   [hidden] { display: none } — force it so only one mode icon ever shows. */
+   [hidden] { display: none } force it so only one mode icon ever shows. */
 [hidden] {
   display: none !important;
 }
@@ -786,7 +786,7 @@ svg:has(> use) {
   border-left-color: var(--border-strong);
 }
 
-/* Between phone and desktop the header gets crowded — stack the wordmark,
+/* Between phone and desktop the header gets crowded stack the wordmark,
    keeping the agency name on a single unwrapped line of its own. */
 @media (max-width: 1150px) and (min-width: 641px) {
   .brand__text {
@@ -2281,7 +2281,7 @@ svg:has(> use) {
 
 .callout .select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cfe9dd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  /* the background shorthand above resets these to repeat/0 0 — restore
+  /* the background shorthand above resets these to repeat/0 0 restore
      the single chevron or it tiles across the control and hides the text */
   background-repeat: no-repeat;
   background-position: right 0.8rem center;
@@ -2489,7 +2489,7 @@ svg:has(> use) {
   height: 20px;
 }
 
-/* Reveal on scroll — only hides content once JS is confirmed ready */
+/* Reveal on scroll only hides content once JS is confirmed ready */
 .js-ready .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -2665,7 +2665,7 @@ svg:has(> use) {
 }
 
 /* --------------------------------------------------------------------------
-   21. Imported content — newsroom, articles, source pages, plugins
+   21. Imported content newsroom, articles, source pages, plugins
    -------------------------------------------------------------------------- */
 .brand__logo {
   flex: none;
@@ -3676,7 +3676,7 @@ svg:has(> use) {
 }
 
 /* --------------------------------------------------------------------------
-   23. Homepage — NEMA organizational colors
+   23. Homepage NEMA organizational colors
    Logo palette: green #005180 / #005b90, blue #0080d5, white.
    Scoped under `body.home` so every other page keeps its existing design.
    -------------------------------------------------------------------------- */
@@ -3691,7 +3691,7 @@ svg:has(> use) {
   );
 }
 
-/* Hero — deep NEMA green into brand-blue gradient ---------------------------- */
+/* Hero deep NEMA green into brand-blue gradient ---------------------------- */
 .home .hero {
   background:
     radial-gradient(1050px 460px at 12% -12%, rgba(0, 130, 205, 0.22), transparent 55%),
@@ -3716,7 +3716,7 @@ svg:has(> use) {
   letter-spacing: 0.12em;
 }
 
-/* Hero secondary action — crisp white outline instead of a gray fill */
+/* Hero secondary action crisp white outline instead of a gray fill */
 .home .hero .btn--light {
   --btn-bg: transparent;
   --btn-fg: #fff;
@@ -3821,7 +3821,7 @@ svg:has(> use) {
   color: #005c8f;
 }
 
-/* Full-width impact band — green to brand blue -------------------------------- */
+/* Full-width impact band green to brand blue -------------------------------- */
 .home .impact {
   position: relative;
   overflow: hidden;
@@ -3868,7 +3868,7 @@ svg:has(> use) {
   color: #fff;
 }
 
-/* Quick actions — top stripe in NEMA colors ---------------------------------- */
+/* Quick actions top stripe in NEMA colors ---------------------------------- */
 .home .action-card {
   --stripe: var(--brand-500);
 }
@@ -3908,7 +3908,7 @@ svg:has(> use) {
   border-block-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Callout — brand green to blue ---------------------------------------------- */
+/* Callout brand green to blue ---------------------------------------------- */
 .home .callout {
   background:
     radial-gradient(600px 240px at 90% -30%, rgba(255, 255, 255, 0.15), transparent 60%),
@@ -3919,7 +3919,7 @@ svg:has(> use) {
   color: #c5d1e6;
 }
 
-/* Footer — green to blue ------------------------------------------------------ */
+/* Footer green to blue ------------------------------------------------------ */
 .home .site-footer {
   background: linear-gradient(140deg, #042d45 0%, #05273b 46%, #043755 100%);
 }
@@ -4091,7 +4091,7 @@ svg:has(> use) {
   <!-- Glossy glass navigation center -->
   <header class="nav" id="sitenav">
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="NEMA — National Emergency Management Agency, home">
+      <a class="brand" href="index.html" aria-label="NEMA National Emergency Management Agency, home">
         <img src="assets/img/lovable/nema-logo.png" alt="" width="40" height="40">
         <span>
           <span class="brand__name">NEMA</span>
@@ -4149,7 +4149,7 @@ svg:has(> use) {
           <a href="https://www.instagram.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a>
           <a href="https://youtube.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.3V8.7l5.3 3.3L10 15.3z"/></svg></a>
         </div>
-        <a class="nav__drawercta" href="tel:112">Call 112 — free, 24/7</a>
+        <a class="nav__drawercta" href="tel:112">Call 112 free, 24/7</a>
       </nav>
     </div>
   </header>
@@ -4159,7 +4159,7 @@ svg:has(> use) {
     </div>
     <div class="ticker__viewport">
       <div class="ticker__track" id="ticker-track">
-        <a class="ticker__item" href="alerts.html"><span class="dot dot--severe" aria-hidden="true"></span><strong>Kogi:</strong> Flood warning issued for the Niger–Benue confluence</a>
+        <a class="ticker__item" href="alerts.html"><span class="dot dot--severe" aria-hidden="true"></span><strong>Kogi:</strong> Flood warning issued for the Niger Benue confluence</a>
       </div>
     </div>
   </div>
@@ -4173,7 +4173,7 @@ svg:has(> use) {
         </ol>
         <p class="eyebrow">National Emergency Operations Centre</p>
         <h1>Alert Centre</h1>
-        <p>Verified warnings issued by NEMA and partner agencies. Filter by severity, state or hazard — then share with anyone who may be affected.</p>
+        <p>Verified warnings issued by NEMA and partner agencies. Filter by severity, state or hazard then share with anyone who may be affected.</p>
         <div class="sim-note hero-sim-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><div><strong>Simulated alert data.</strong> The nine alerts on this page are illustrative examples for design review, not live warnings. For official NEMA alerts visit <a href="https://nema.gov.ng/" target="_blank" rel="noopener">nema.gov.ng</a> or call 112.</div></div>
       </div>
     </section>
@@ -4328,7 +4328,7 @@ svg:has(> use) {
           <h3>Contact</h3>
           <ul>
             <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>#8 Ademola Adetokunbo Crescent, Maitama, Abuja</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:112">112 (toll-free, 24/7)</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:112">112 (toll free, 24/7)</a></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:info@nema.gov.ng">info@nema.gov.ng</a></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Operations centre open 24 hours</span></li>
           </ul>
@@ -4351,7 +4351,7 @@ svg:has(> use) {
 
   <script>
 /* ==========================================================================
-   NEMA — Enhanced UI/UX prototype
+   NEMA Enhanced UI/UX prototype
    Vanilla JS. No build step, no dependencies.
    ========================================================================== */
 (function () {
@@ -4362,7 +4362,7 @@ svg:has(> use) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Icon sprite (decorative — injected so pages stay DRY)
+     1. Icon sprite (decorative injected so pages stay DRY)
      ------------------------------------------------------------------------ */
   const SPRITE = `
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"
@@ -4415,7 +4415,7 @@ svg:has(> use) {
   const SEVERITY_LABEL = { severe: "Severe", warning: "Warning", info: "Information" };
   const SEVERITY_ORDER = { severe: 0, warning: 1, info: 2 };
 
-  /* === ALERT-DATA:BEGIN — managed by the local admin; manual edits inside are overwritten === */
+  /* === ALERT-DATA:BEGIN managed by the local admin; manual edits inside are overwritten === */
   const ALERTS = [
   {
     "id": "flood-kogi-benue",
@@ -4426,7 +4426,7 @@ svg:has(> use) {
       "Benue",
       "Niger"
     ],
-    "title": "Flood warning issued for the Niger–Benue confluence",
+    "title": "Flood warning issued for the Niger Benue confluence",
     "summary": "River levels are rising rapidly after sustained upstream rainfall. Communities within 5 km of the floodplain should relocate to higher ground immediately.",
     "issued": "2026-11-02T06:30:00+01:00",
     "expires": "2026-11-08T18:00:00+01:00"
@@ -4441,7 +4441,7 @@ svg:has(> use) {
       "Delta"
     ],
     "title": "Riverine communities advised to relocate",
-    "summary": "Tidal flooding combined with heavy rainfall is affecting low-lying settlements. Relief camps have been opened in Yenagoa and Port Harcourt.",
+    "summary": "Tidal flooding combined with heavy rainfall is affecting low lying settlements. Relief camps have been opened in Yenagoa and Port Harcourt.",
     "issued": "2026-11-01T14:00:00+01:00",
     "expires": "2026-11-10T12:00:00+01:00"
   },
@@ -4519,7 +4519,7 @@ svg:has(> use) {
       "Kebbi",
       "Zamfara"
     ],
-    "title": "River flooding affecting low-lying communities",
+    "title": "River flooding affecting low lying communities",
     "summary": "Several villages have been cut off. Boats and rescue teams have been deployed; residents should avoid crossing flooded roads.",
     "issued": "2026-10-31T07:20:00+01:00",
     "expires": "2026-11-07T18:00:00+01:00"
@@ -4714,7 +4714,7 @@ svg:has(> use) {
   function initTheme() {
     const root = document.documentElement;
     const toggles = $$("[data-theme-toggle]");
-    // localStorage can throw on file:// origins or in private mode — never let
+    // localStorage can throw on file:// origins or in private mode never let
     // a storage failure block the rest of the page from initialising.
     const readTheme = () => {
       try { return localStorage.getItem("nema-theme"); } catch { return null; }
@@ -4779,7 +4779,7 @@ svg:has(> use) {
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       const menuIcon = toggle.querySelector('[data-nav-icon="open"]');
       const closeIcon = toggle.querySelector('[data-nav-icon="close"]');
-      /* SVG elements have no `hidden` IDL property — use the attribute. */
+      /* SVG elements have no `hidden` IDL property use the attribute. */
       if (menuIcon) menuIcon.toggleAttribute("hidden", open);
       if (closeIcon) closeIcon.toggleAttribute("hidden", !open);
       if (open) {
@@ -5063,7 +5063,7 @@ svg:has(> use) {
       });
     }
 
-    // Language selector is a prototype stub — announce instead of navigating.
+    // Language selector is a prototype stub announce instead of navigating.
     $$("[data-lang]").forEach((sel) =>
       sel.addEventListener("change", () => {
         const note = $("#lang-note");

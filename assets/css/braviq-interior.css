@@ -1,15 +1,15 @@
 /* ==========================================================================
-   NEMA × BRAVIQ — interior design layer.
+   NEMA × BRAVIQ interior design layer.
    Carries the homepage one-pager's design language to every body.cinema
    page: film grain, numbered chapter kickers, ghost chapter numerals,
    editorial section rhythm, reveal-on-scroll (with nav.js), unified card
    hover, article polish and the BRAVIQ footer.
 
-   Loads AFTER chrome.css — the last stylesheet, so it wins the cascade.
+   Loads AFTER chrome.css the last stylesheet, so it wins the cascade.
    ==========================================================================
 
 /* --------------------------------------------------------------------------
-   0. Film grain — the BRAVIQ texture, site-wide
+   0. Film grain the BRAVIQ texture, site-wide
    -------------------------------------------------------------------------- */
 .grain {
   position: fixed;
@@ -21,7 +21,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Chapter numbering — "01 — " kickers + ghost numerals, via CSS counters
+   1. Chapter numbering "01 " kickers + ghost numerals, via CSS counters
    -------------------------------------------------------------------------- */
 body.cinema main {
   counter-reset: brvch;
@@ -35,7 +35,7 @@ body.cinema .section .eyebrow::before {
   font-weight: 600;
   letter-spacing: 0.14em;
 }
-/* ghost chapter numeral — the dormant cinema.css design, now with real
+/* ghost chapter numeral the dormant cinema.css design, now with real
    numbers (was attr(data-chapter), which no page sets) */
 body.cinema .section-head__text::after {
   content: counter(brvch, decimal-leading-zero);
@@ -44,7 +44,7 @@ body.cinema .section-head__text::after {
 }
 
 /* --------------------------------------------------------------------------
-   2. Editorial rhythm — taller chapters, hairline separators
+   2. Editorial rhythm taller chapters, hairline separators
    -------------------------------------------------------------------------- */
 body.cinema .section:not(.section--tight) {
   padding-block: clamp(4.25rem, 8.5vw, 7rem);
@@ -69,7 +69,7 @@ body.cinema .section--alt {
 }
 
 /* --------------------------------------------------------------------------
-   3. Page hero — editorial title band
+   3. Page hero editorial title band
    -------------------------------------------------------------------------- */
 body.cinema .page-hero {
   padding-block: clamp(3.2rem, 6.5vw, 5.2rem);
@@ -84,7 +84,7 @@ body.cinema .page-hero > .container > p {
   max-width: 58ch;
   font-size: 1.04rem;
 }
-/* breadcrumbs — mono, green separators */
+/* breadcrumbs mono, green separators */
 body.cinema .breadcrumbs {
   font-family: var(--cin-font-mono);
   font-size: 0.64rem;
@@ -105,7 +105,7 @@ body.cinema .breadcrumbs li + li::before {
 body.cinema .breadcrumbs [aria-current] {
   color: var(--cin-muted);
 }
-/* article meta row — the hero HUD's mono voice */
+/* article meta row the hero HUD's mono voice */
 body.cinema .article-meta {
   font-family: var(--cin-font-mono);
   font-size: 0.68rem;
@@ -118,7 +118,7 @@ body.cinema .article-meta .icon {
 }
 
 /* --------------------------------------------------------------------------
-   4. Reveal on scroll — driven by nav.js (html.brv only, no-JS safe)
+   4. Reveal on scroll driven by nav.js (html.brv only, no-JS safe)
    -------------------------------------------------------------------------- */
 html.brv .brv-rv {
   opacity: 0;
@@ -140,7 +140,7 @@ html.brv .brv-rv.brv-in {
 }
 
 /* --------------------------------------------------------------------------
-   5. Cards — one hover language everywhere (lift + green hairline)
+   5. Cards one hover language everywhere (lift + green hairline)
    -------------------------------------------------------------------------- */
 body.cinema .card,
 body.cinema .mini-card,
@@ -211,7 +211,7 @@ body.cinema .guide-card:hover .guide-card__art img {
 }
 
 /* --------------------------------------------------------------------------
-   6. Article pages — figures, prose, share, pager
+   6. Article pages figures, prose, share, pager
    -------------------------------------------------------------------------- */
 body.cinema .article-figure {
   border: 1px solid var(--cin-border);
@@ -250,7 +250,7 @@ body.cinema .prose blockquote {
 body.cinema .article-source {
   border-radius: 2px;
 }
-/* share buttons — mono chips */
+/* share buttons mono chips */
 body.cinema .share-row .btn,
 body.cinema .share-row button {
   font-family: var(--cin-font-mono);
@@ -268,7 +268,7 @@ body.cinema .share-row button:hover {
   color: var(--cin-green);
   background: var(--cin-green-dim);
 }
-/* prev / next pager — ghost panels */
+/* prev / next pager ghost panels */
 body.cinema .article-pager__link {
   border: 1px solid var(--cin-border);
   border-radius: 2px;
@@ -290,7 +290,7 @@ body.cinema .related-item:hover {
 }
 
 /* --------------------------------------------------------------------------
-   7. Accordion — the homepage FAQ voice (hairlines + green open state)
+   7. Accordion the homepage FAQ voice (hairlines + green open state)
    -------------------------------------------------------------------------- */
 body.cinema .accordion__item {
   border-bottom: 1px solid var(--cin-border);
@@ -309,7 +309,7 @@ body.cinema .accordion__trigger[aria-expanded="true"] {
 }
 
 /* --------------------------------------------------------------------------
-   8. Tables — mono headers, hairline rows
+   8. Tables mono headers, hairline rows
    -------------------------------------------------------------------------- */
 body.cinema table {
   border: 1px solid var(--cin-border);
@@ -330,7 +330,7 @@ body.cinema tbody tr:hover {
 }
 
 /* --------------------------------------------------------------------------
-   9. Ticker — HUD strip polish (kept as a dark editorial accent band)
+   9. Ticker HUD strip polish (kept as a dark editorial accent band)
    -------------------------------------------------------------------------- */
 body.cinema .ticker {
   background: #0c0d0f;
@@ -341,7 +341,7 @@ body.cinema .ticker__item { color: #8f939a; border-left-color: rgba(255, 255, 25
 body.cinema .ticker__item strong { color: #f1f4f0; }
 
 /* --------------------------------------------------------------------------
-   10. Footer — BRAVIQ closing furniture (light)
+   10. Footer BRAVIQ closing furniture (light)
    -------------------------------------------------------------------------- */
 body.cinema .site-footer {
   background: var(--cin-bg-2);
@@ -417,7 +417,7 @@ body.cinema .footer-legal {
 }
 
 /* --------------------------------------------------------------------------
-   11. Back to top — glass disc
+   11. Back to top glass disc
    -------------------------------------------------------------------------- */
 body.cinema .back-to-top {
   border: 1px solid var(--cin-border-strong);
@@ -438,7 +438,7 @@ body.cinema .back-to-top:hover {
 }
 
 /* --------------------------------------------------------------------------
-   12. Restored components — classes orphaned by earlier theme swaps
+   12. Restored components classes orphaned by earlier theme swaps
    -------------------------------------------------------------------------- */
 /* card grids */
 body.cinema .location-grid,
@@ -521,7 +521,7 @@ body.cinema .location-card__actions .icon {
   color: var(--cin-green);
 }
 
-/* state chips — the homepage chip language */
+/* state chips the homepage chip language */
 body.cinema .state-chips {
   display: flex;
   flex-wrap: wrap;
@@ -552,7 +552,7 @@ body.cinema .person-card__body {
   gap: 0.3rem;
 }
 
-/* media story cards — the homepage operations-card language */
+/* media story cards the homepage operations-card language */
 body.cinema .media-story {
   display: flex;
   flex-direction: column;
@@ -725,7 +725,7 @@ body.cinema .map-note {
   color: var(--cin-faint);
   font-size: 0.85rem;
 }
-/* Google Maps embed — dependency-free office map */
+/* Google Maps embed dependency-free office map */
 body.cinema .map-frame--embed {
   overflow: hidden;
   border: 1px solid var(--cin-border);
@@ -783,7 +783,7 @@ body.cinema .archive-current p {
 }
 
 /* --------------------------------------------------------------------------
-   13. Focus + scrollbar — the last mile
+   13. Focus + scrollbar the last mile
    -------------------------------------------------------------------------- */
 body.cinema :focus-visible {
   outline: 2px solid var(--cin-green);

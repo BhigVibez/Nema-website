@@ -4075,6 +4075,130 @@ svg:has(> use) {
   }
 }
 
+/* ==========================================================================
+   About intro: ICPC-style split (tall photo card left, About text with
+   Mission and Vision feature cards right). Scoped to about.html.
+   ========================================================================== */
+.about-intro,
+body.cinema .section.about-intro {
+  background: var(--cin-bg-2);
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+  align-items: stretch;
+}
+
+.about-split__media {
+  margin: 0;
+  border-radius: 16px;
+  border: 1px solid var(--cin-border);
+  background: var(--cin-surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.about-split__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-split__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-split__body .section-title {
+  max-width: none;
+}
+
+.about-split__text {
+  margin-block: 1rem 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+  line-height: 1.65;
+  text-align: justify;
+}
+
+.about-split__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+.about-feature {
+  background: var(--cin-surface);
+  border: 1px solid var(--cin-border);
+  border-radius: 16px;
+  padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.25rem, 2.5vw, 2rem);
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.about-feature__badge {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: var(--cin-green-deep);
+  margin-bottom: 0.9rem;
+}
+
+.about-feature__badge svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--text-inverse);
+}
+
+.about-feature h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.about-feature p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.about-split__source {
+  margin-top: 1.75rem;
+  font-size: var(--step--1);
+}
+
+@media (max-width: 940px) {
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+
+  .about-split__media {
+    min-height: 0;
+  }
+
+  .about-split__media img {
+    height: clamp(320px, 55vw, 460px);
+  }
+
+  .about-split__text {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-split__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
   <link rel="stylesheet" href="assets/css/refresh.css?v=9">
   <link rel="stylesheet" href="assets/css/cinema.css?v=3">
@@ -4172,33 +4296,33 @@ svg:has(> use) {
       </div>
     </section>
 
-    <section class="section section--tight">
+    <section class="section section--tight about-intro">
       <div class="container">
-        <div class="grid grid--2" style="align-items:start">
-          <div>
-            <p class="eyebrow">Our Mandate</p>
-            <h2 class="section-title">Established to Manage Disasters in Nigeria</h2>
-            <p>The Act vested the authority for managing disasters in NEMA. Under the enabling law the Agency formulates policy on all activities relating to disaster management in Nigeria and coordinates plans and programmes for efficient and effective response at national level.</p>
-            <p>It also monitors the state of preparedness of all organisations and agencies involved in disaster management, and works through zonal offices, state emergency management agencies, local emergency management committees and partners.</p>
-            <p class="muted">Text adapted from the official <a href="pages/about-nema.html">About NEMA</a> page on nema.gov.ng.</p>
-          </div>
-          <div class="stack">
-            <div class="card mini-card">
-              <p class="eyebrow" style="margin-bottom:0.35rem">Mission</p>
-              <p style="margin:0">To coordinate and facilitate disaster management activities aimed at reducing risks, enhancing preparedness, and ensuring effective response and recovery across Nigeria.</p>
+        <div class="about-split">
+          <figure class="about-split__media">
+            <img src="assets/img/hero/about-boat.jpg" alt="NEMA officers overseeing residents wearing life vests boarding a rescue boat during a flood response operation" width="900" height="1100" decoding="async">
+          </figure>
+          <div class="about-split__body">
+            <p class="eyebrow">About Us</p>
+            <h2 class="section-title">About NEMA</h2>
+            <p class="about-split__text">NEMA was established by Act 12, as amended by Act 50 of 1999. The Act vested the authority for managing disasters in the Agency: NEMA formulates policy on all activities relating to disaster management in Nigeria and coordinates plans and programmes for efficient and effective response at national level. It also monitors the state of preparedness of all organisations and agencies involved in disaster management, delivering the mandate through a national headquarters, six zonal offices, state emergency management agencies, local emergency management committees and partners.</p>
+            <div class="about-split__cards">
+              <div class="about-feature">
+                <span class="about-feature__badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6zm0 3.1a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 2.2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
+                </span>
+                <h3>Our Mission</h3>
+                <p>To coordinate and facilitate disaster management activities aimed at reducing risks, enhancing preparedness, and ensuring effective response and recovery across Nigeria.</p>
+              </div>
+              <div class="about-feature">
+                <span class="about-feature__badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-2.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5z"/></svg>
+                </span>
+                <h3>Our Vision</h3>
+                <p>To build a disaster resilient Nigeria where communities are prepared, protected, and empowered to withstand and recover from emergencies.</p>
+              </div>
             </div>
-            <div class="card mini-card">
-              <p class="eyebrow" style="margin-bottom:0.35rem">Vision</p>
-              <p style="margin:0">To build a disaster resilient Nigeria where communities are prepared, protected, and empowered to withstand and recover from emergencies.</p>
-            </div>
-            <div class="card mini-card">
-              <p class="eyebrow" style="margin-bottom:0.35rem">Values</p>
-              <p style="margin:0; font-size:var(--step--1)">Integrity, Professionalism, Compassion, Collaboration, and Innovation guide every aspect of our disaster management efforts.</p>
-            </div>
-            <div class="card mini-card">
-              <p class="eyebrow" style="margin-bottom:0.35rem">Mandate</p>
-              <p style="margin:0; font-size:var(--step--1)">Established by Act 12 of 1999, NEMA formulates policy on disaster management, coordinates responses, and builds resilience nationwide.</p>
-            </div>
+            <p class="muted about-split__source">Text adapted from the official <a href="pages/about-nema.html">About NEMA</a> page on nema.gov.ng.</p>
           </div>
         </div>
       </div>
